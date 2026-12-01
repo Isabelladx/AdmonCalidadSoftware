@@ -63,6 +63,27 @@
       <artifactId>mysql-connector-j</artifactId>
       <version>9.7.0</version>
     </dependency>
+    <!-- JUnit Vintage Engine para ejecutar clases DBTestCase (JUnit 3/4) en JUnit Platform -->
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <version>6.0.3</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- JUnit 4 requerido por DBTestCase -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- DBUnit para pruebas de integración con base de datos -->
+    <dependency>
+      <groupId>org.dbunit</groupId>
+      <artifactId>dbunit</artifactId>
+      <version>2.7.3</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
     
 
