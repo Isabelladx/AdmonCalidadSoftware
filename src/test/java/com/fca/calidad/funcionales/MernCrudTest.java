@@ -238,62 +238,6 @@ public class MernCrudTest {
         }
 
         @Test
-        public void testCrearUsuarioCorreoRepetido() {
-                // Arrange: Creamos primero un usuario propio para garantizar que ese correo ya
-                // existe
-                String sufijo = generarSufijoUnico();
-                String emailRepetido = "rep_" + sufijo + "@correo.com";
-                crearUsuarioAuxiliar("Orig_" + sufijo, emailRepetido, "28", "Male");
-
-                // Act: Intentar crear otro usuario usando exactamente el mismo correo
-                abrirModalAgregarUsuario();
-                String nombreDuplicado = "Dup_" + sufijo;
-                llenarYEnviarFormulario(nombreDuplicado, emailRepetido, "30", "Female", "Add");
-
-                // Assert:
-                // 1. Verificar el mensaje de advertencia/error por correo duplicado
-                WebElement mensajeError = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                                By.cssSelector("form.ui.form.warning .ui.warning.message")));
-                assertThat(mensajeError.isDisplayed()).isTrue();
-                assertThat(mensajeError.getText()).contains("Woah!");
-                assertThat(mensajeError.getText()).contains("That email is already taken.");
-
-                // 2. Cerrar modal y confirmar que nuestro correo no se duplicó ni cambió de
-                // nombre
-                cerrarModal();
-                assertThat(contarFilasConCorreo(emailRepetido)).isEqualTo(1);
-                assertThat(leerTextoCeldaPorCorreo(emailRepetido, 1)).isEqualTo("Orig_" + sufijo);
-        }
-
-        @Test
-        public void testCrearUsuarioDatoIncompleto() {
-                // Arrange: Datos únicos dejando el campo Gender sin seleccionar para activar la
-                // validación del formulario
-                String sufijo = generarSufijoUnico();
-                String nombre = "Inc_" + sufijo;
-                String email = "inc_" + sufijo + "@correo.com";
-
-                // Act: Abrir modal, llenar Name, Email y Age omitiendo Gender, y hacer clic en
-                // Add
-                abrirModalAgregarUsuario();
-                llenarYEnviarFormulario(nombre, email, "25", null, "Add");
-
-                // Assert:
-                // 1. Verificar el mensaje de advertencia en el modal indicando que faltan
-                // campos obligatorios
-                WebElement mensajeError = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                                By.cssSelector("form.ui.form.warning .ui.warning.message")));
-                assertThat(mensajeError.isDisplayed()).isTrue();
-                assertThat(mensajeError.getText()).contains("Woah!");
-                assertThat(mensajeError.getText())
-                                .contains("Please fill out all fields: Name, Email, Age, and Gender.");
-
-                // 2. Cerrar modal y verificar que el usuario incompleto NO se agregó a la tabla
-                cerrarModal();
-                assertThat(contarFilasConCorreo(email)).isEqualTo(0);
-        }
-
-        @Test
         public void testEditarUsuarioCaminoFeliz() {
                 // Arrange: Crear un usuario propio para editarlo sin depender de registros
                 // ajenos

@@ -479,6 +479,32 @@ public class UsuarioServicioTest {
     }
 
     @Test
+    public void testFindUserByIdCaminoFeliz() {
+        // Arrange: usuario de prueba en la base de datos simulada (HashMap)
+        int idBuscado = 1;
+        Usuario usuarioDePrueba = new Usuario("Ana Garcia", "ana@correo.com", "password123", idBuscado);
+        baseDatos.put(idBuscado, usuarioDePrueba);
+
+        when(dao.findById(anyInt())).thenAnswer(new Answer<Usuario>() {
+            @Override
+            public Usuario answer(InvocationOnMock invocation) throws Throwable {
+                int id = invocation.getArgument(0);
+                return baseDatos.get(id);
+            }
+        });
+
+        // Act
+        Usuario resultado = usuarioServicio.findUserById(idBuscado);
+
+        // Assert
+        assertThat(resultado).isNotNull();
+        assertThat(resultado.getId()).isEqualTo(idBuscado);
+        assertThat(resultado.getNombre()).isEqualTo("Ana Garcia");
+        assertThat(resultado.getEmail()).isEqualTo("ana@correo.com");
+        verify(dao).findById(idBuscado);
+    }
+
+    @Test
     public void testFindUserByEmailNoExiste() {
         // Arrange: Pre-cargamos un usuario con un correo diferente en la base de datos
         // simulada (HashMap)

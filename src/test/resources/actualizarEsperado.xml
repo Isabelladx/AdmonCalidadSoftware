@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Estado esperado tras actualizar el password del usuario con id 1 -->
+<dataset>
+    <Usuario id="1" nombre="Juan Perez" email="juan@correo.com" password="nuevaPass123" />
+    <Usuario id="2" nombre="Maria Lopez" email="maria@correo.com" password="password456" />
+</dataset>

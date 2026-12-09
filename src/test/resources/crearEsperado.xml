@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Estado esperado tras crear a Carlos Mendoza (el id es autoincremental y se excluye de la comparacion) -->
+<dataset>
+    <Usuario nombre="Juan Perez" email="juan@correo.com" password="password123" />
+    <Usuario nombre="Maria Lopez" email="maria@correo.com" password="password456" />
+    <Usuario nombre="Carlos Mendoza" email="carlos@correo.com" password="password789" />
+</dataset>

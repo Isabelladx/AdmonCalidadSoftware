@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Estado esperado tras borrar el usuario con id 2 -->
+<dataset>
+    <Usuario id="1" nombre="Juan Perez" email="juan@correo.com" password="password123" />
+</dataset>
