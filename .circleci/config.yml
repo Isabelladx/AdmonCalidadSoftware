@@ -27,7 +27,7 @@ jobs:
       # Then run your tests!
       - run:
           name: Test
-          command: mvn test -Dtest=UsuarioServicioTest
+          command: mvn -B test-compile org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows
